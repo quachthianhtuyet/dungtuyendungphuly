@@ -131,6 +131,13 @@
             box-shadow: 0 6px 14px -4px rgba(5, 150, 105, 0.35);
         }
 
+        .workspace-nav-btn.active {
+            background: linear-gradient(135deg, #F59E0B, #EA580C);
+            color: #FFFFFF;
+            border-color: #F59E0B;
+            box-shadow: 0 6px 16px -4px rgba(245, 158, 11, 0.45);
+        }
+
         #confetti-canvas {
             position: fixed;
             inset: 0;
@@ -908,17 +915,17 @@
         </div>
     </div>
 
-    <!-- MODAL 4: Fullscreen Dedicated Recruitment Server Station -->
+    <!-- MODAL 4: Fullscreen Dedicated Multi-Workspace Recruitment Server Station -->
     <div id="admin-dashboard-modal" class="fixed inset-0 z-50 hidden flex-col bg-slate-100 overflow-hidden">
         <!-- Top Header -->
-        <div class="bg-navy-950 text-white px-4 sm:px-8 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-md">
+        <div class="bg-navy-950 text-white px-4 sm:px-8 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-md">
             <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center font-extrabold text-xl shadow-md">
                     <i class="fa-solid fa-server"></i>
                 </div>
                 <div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <h2 class="text-base sm:text-xl font-extrabold tracking-tight">TRẠM MÁY CHỦ TUYỂN DỤNG KCN CHÂU SƠN</h2>
+                        <h2 class="text-base sm:text-lg font-extrabold tracking-tight">TRẠM MÁY CHỦ TUYỂN DỤNG KCN CHÂU SƠN</h2>
                         <span id="admin-realtime-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> <span id="cloud-conn-status-text">ĐÃ KẾT NỐI ĐÁM MÂY TRỰC TUYẾN</span>
                         </span>
@@ -926,11 +933,15 @@
                             <i class="fa-solid fa-display"></i> <span id="wakelock-status-text">Giữ sáng màn hình: Sẵn sàng</span>
                         </span>
                     </div>
-                    <p class="text-xs text-slate-400 mt-0.5">Chị Nguyễn Dung (0983.269.060) • Nhận hồ sơ & đổ chuông 5s tự động từ mọi điện thoại</p>
+                    <p class="text-xs text-slate-400 mt-0.5">Chị Nguyễn Dung (0983.269.060) • Trung tâm điều hành hồ sơ, lịch phỏng vấn, Zalo & báo cáo KCN</p>
                 </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-open-manual-entry" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-md transition-all">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>+ Thêm Hồ Sơ Mới (Nhập Tay)</span>
+                </button>
                 <button type="button" id="btn-sync-now" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-emerald-300 font-extrabold text-xs flex items-center gap-1.5 transition-colors" title="Đồng bộ hồ sơ ngay">
                     <i id="sync-now-icon" class="fa-solid fa-arrows-rotate"></i>
                     <span>Đồng bộ</span>
@@ -953,7 +964,7 @@
                 </button>
                 <button type="button" id="btn-toggle-change-pass" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-300 font-bold text-xs flex items-center gap-1.5">
                     <i class="fa-solid fa-key"></i>
-                    <span class="hidden sm:inline">Đổi mật khẩu</span>
+                    <span class="hidden sm:inline">Đổi MK</span>
                 </button>
                 <button type="button" id="btn-close-admin-dashboard" class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs flex items-center gap-1.5">
                     <i class="fa-solid fa-right-from-bracket"></i>
@@ -962,21 +973,39 @@
             </div>
         </div>
 
-        <!-- Link & Mode Bar -->
+        <!-- 4-Workspace Switcher & Dual Link Bar -->
         <div class="bg-navy-900 text-slate-200 px-4 sm:px-8 py-2.5 border-b border-slate-800 shrink-0">
-            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-extrabold">2 CHẾ ĐỘ ĐỘC LẬP</span>
-                    <span class="text-slate-300">Gửi <strong>Link Công Nhân</strong> lên Zalo/Facebook • Mở <strong>Link Máy Chủ</strong> trên máy tính/điện thoại trực tuyến của chị Dung</span>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" id="btn-copy-worker-link" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold flex items-center gap-1.5 transition-colors">
-                        <i class="fa-solid fa-copy"></i>
-                        <span id="copy-worker-link-label">Sao chép Link Trang Công Nhân</span>
+            <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+                <!-- 4 Workspace Buttons -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0" id="workspace-switcher-bar">
+                    <button type="button" data-workspace="applicants" class="workspace-nav-btn active px-3.5 py-2 rounded-xl border border-white/15 text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-users-gear"></i>
+                        <span>Khu 1: Quản Lý Hồ Sơ Ứng Viên</span>
                     </button>
-                    <button type="button" id="btn-copy-server-link" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold flex items-center gap-1.5 transition-colors">
+                    <button type="button" data-workspace="schedule" class="workspace-nav-btn px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-calendar-days text-amber-400"></i>
+                        <span>Khu 2: Lịch Phỏng Vấn & Trọ/Xe</span>
+                        <span id="ws-badge-schedule" class="px-1.5 py-0.2 rounded-full bg-amber-400 text-navy-950 text-[10px] font-extrabold">0</span>
+                    </button>
+                    <button type="button" data-workspace="templates" class="workspace-nav-btn px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-comments text-sky-400"></i>
+                        <span>Khu 3: Kho Tin Nhắn Zalo Mẫu</span>
+                    </button>
+                    <button type="button" data-workspace="analytics" class="workspace-nav-btn px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-chart-pie text-emerald-400"></i>
+                        <span>Khu 4: Thống Kê & Chỉ Tiêu Nhà Máy</span>
+                    </button>
+                </div>
+
+                <!-- Quick Copy Links -->
+                <div class="flex flex-wrap items-center gap-2 text-xs shrink-0">
+                    <button type="button" id="btn-copy-worker-link" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-copy"></i>
+                        <span id="copy-worker-link-label">Link Công Nhân</span>
+                    </button>
+                    <button type="button" id="btn-copy-server-link" class="px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold flex items-center gap-1.5 transition-colors">
                         <i class="fa-solid fa-link"></i>
-                        <span id="copy-server-link-label">Sao chép Link Trang Máy Chủ</span>
+                        <span id="copy-server-link-label">Link Máy Chủ</span>
                     </button>
                 </div>
             </div>
@@ -994,143 +1023,285 @@
             </form>
         </div>
 
-        <!-- Main Dashboard Content -->
-        <div class="flex-1 overflow-y-auto p-4 sm:p-8">
+        <!-- Main Dashboard Content Scrollable Area -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
             <div class="max-w-7xl mx-auto space-y-5">
-                <!-- KPI Summary Cards -->
+
+                <!-- KPI Summary Cards (Always visible across workspaces) -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-extrabold text-slate-500 uppercase">Tổng hồ sơ</span>
                             <span class="w-8 h-8 rounded-xl bg-slate-100 text-navy-900 flex items-center justify-center text-xs"><i class="fa-solid fa-users"></i></span>
                         </div>
                         <div id="stat-total" class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">0</div>
-                        <div class="text-[11px] text-slate-400 mt-1">Tất cả lượt đăng ký KCN Châu Sơn</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Hôm nay: <strong id="stat-today" class="text-emerald-600">0</strong> hồ sơ mới</div>
                     </div>
-                    <div class="bg-white rounded-2xl p-4 sm:p-5 border-l-4 border-l-amber-500 border border-slate-200 shadow-xs">
+                    <div class="bg-white rounded-2xl p-4 border-l-4 border-l-amber-500 border border-slate-200 shadow-xs">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-extrabold text-amber-700 uppercase">Mới (Chờ gọi)</span>
-                            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xs"><i class="fa-solid fa-phone-arrow-up-right"></i></span>
+                            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xs"><i class="fa-solid fa-phone-volume"></i></span>
                         </div>
                         <div id="stat-pending" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</div>
-                        <div class="text-[11px] text-amber-700/80 font-semibold mt-1">Cần gọi tư vấn & xếp lịch ngay</div>
+                        <div class="text-[11px] text-amber-700/80 font-semibold mt-0.5">Cần gọi tư vấn & xếp lịch ngay</div>
                     </div>
-                    <div class="bg-white rounded-2xl p-4 sm:p-5 border-l-4 border-l-sky-500 border border-slate-200 shadow-xs">
+                    <div class="bg-white rounded-2xl p-4 border-l-4 border-l-sky-500 border border-slate-200 shadow-xs">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-extrabold text-sky-700 uppercase">Đã gọi / Hẹn PV</span>
                             <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xs"><i class="fa-solid fa-calendar-check"></i></span>
                         </div>
                         <div id="stat-contacted" class="text-2xl sm:text-3xl font-extrabold text-sky-600 mt-1">0</div>
-                        <div class="text-[11px] text-sky-700/80 font-semibold mt-1">Đang theo dõi lịch phỏng vấn</div>
+                        <div class="text-[11px] text-sky-700/80 font-semibold mt-0.5">Có lịch hẹn cụ thể: <strong id="stat-scheduled-count">0</strong> bạn</div>
                     </div>
-                    <div class="bg-white rounded-2xl p-4 sm:p-5 border-l-4 border-l-emerald-500 border border-slate-200 shadow-xs">
+                    <div class="bg-white rounded-2xl p-4 border-l-4 border-l-emerald-500 border border-slate-200 shadow-xs">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-extrabold text-emerald-700 uppercase">Đã nhận việc</span>
                             <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs"><i class="fa-solid fa-circle-check"></i></span>
                         </div>
                         <div id="stat-hired" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0</div>
-                        <div class="text-[11px] text-emerald-700/80 font-semibold mt-1">Đã chốt đi làm thành công</div>
+                        <div class="text-[11px] text-emerald-700/80 font-semibold mt-0.5">Tỷ lệ chốt việc: <strong id="stat-conversion-rate">0%</strong></div>
                     </div>
                 </div>
 
-                <!-- Task & Status Tab Bar + Search/Filters -->
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-3.5">
-                    <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-slate-100">
-                        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0" id="admin-task-tabs">
-                            <button type="button" data-tab="all" class="admin-tab-btn active px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-extrabold whitespace-nowrap transition-all">
-                                Tất cả (<span id="tab-count-all">0</span>)
-                            </button>
-                            <button type="button" data-tab="Mới đăng ký" class="admin-tab-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-slate-700 text-xs font-bold whitespace-nowrap transition-all">
-                                🟡 Mới đăng ký (<span id="tab-count-new">0</span>)
-                            </button>
-                            <button type="button" data-tab="followup" class="admin-tab-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-sky-50 text-slate-700 text-xs font-bold whitespace-nowrap transition-all">
-                                🔵 Đã gọi / Hẹn PV (<span id="tab-count-followup">0</span>)
-                            </button>
-                            <button type="button" data-tab="Đã nhận việc" class="admin-tab-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 text-xs font-bold whitespace-nowrap transition-all">
-                                🟢 Đã nhận việc (<span id="tab-count-hired">0</span>)
-                            </button>
-                            <button type="button" data-tab="Không liên lạc được" class="admin-tab-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-red-50 text-slate-700 text-xs font-bold whitespace-nowrap transition-all">
-                                🔴 Không liên lạc được (<span id="tab-count-unreachable">0</span>)
-                            </button>
-                        </div>
+                <!-- ========================================================= -->
+                <!-- WORKSPACE 1: APPLICANTS MANAGEMENT & BULK ACTIONS         -->
+                <!-- ========================================================= -->
+                <div id="workspace-view-applicants" class="space-y-4">
+                    <!-- Task & Status Tab Bar + Search/Filters -->
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-3.5">
+                        <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-slate-100">
+                            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0" id="admin-task-tabs">
+                                <button type="button" data-tab="all" class="admin-tab-btn active px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-extrabold whitespace-nowrap transition-all">
+                                    Tất cả (<span id="tab-count-all">0</span>)
+                                </button>
+                                <button type="button" data-tab="Mới đăng ký" class="admin-tab-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-slate-700 text-xs font-bold whitespace-nowrap transition-all">
+                                    🟡 Mới đăng ký (<span id="tab-count-new">0</span>)
+                                </button>
+                                <button type="button" data-tab="followup" class="admin-tab-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-sky-50 text-slate-700 text-xs font-bold whitespace-nowrap transition-all">
+                                    🔵 Đã gọi / Hẹn PV (<span id="tab-count-followup">0</span>)
+                                </button>
+                                <button type="button" data-tab="Đã nhận việc" class="admin-tab-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 text-xs font-bold whitespace-nowrap transition-all">
+                                    🟢 Đã nhận việc (<span id="tab-count-hired">0</span>)
+                                </button>
+                                <button type="button" data-tab="Không liên lạc được" class="admin-tab-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-red-50 text-slate-700 text-xs font-bold whitespace-nowrap transition-all">
+                                    🔴 Không liên lạc được (<span id="tab-count-unreachable">0</span>)
+                                </button>
+                            </div>
 
-                        <div class="flex items-center gap-2 text-xs">
-                            <span class="font-bold text-slate-500">Đang xem: <strong id="admin-filtered-count" class="text-navy-900">0</strong> hồ sơ</span>
-                            <button type="button" id="btn-admin-reset-filters" class="text-orange-600 hover:text-orange-700 font-extrabold">
-                                <i class="fa-solid fa-rotate-left"></i> Đặt lại
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
-                        <div class="lg:col-span-5">
-                            <div class="relative">
-                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                                <input type="text" id="admin-search-input" placeholder="Tìm họ tên, SĐT, mã HS, quê quán, ghi chú..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-medium">
+                            <div class="flex items-center gap-2 text-xs">
+                                <span class="font-bold text-slate-500">Đang xem: <strong id="admin-filtered-count" class="text-navy-900">0</strong> hồ sơ</span>
+                                <button type="button" id="btn-admin-reset-filters" class="text-orange-600 hover:text-orange-700 font-extrabold">
+                                    <i class="fa-solid fa-rotate-left"></i> Đặt lại
+                                </button>
                             </div>
                         </div>
-                        <div class="lg:col-span-4">
-                            <select id="admin-filter-company" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-bold bg-white">
-                                <option value="all">Tất cả công ty đăng ký</option>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+                            <div class="lg:col-span-5">
+                                <div class="relative">
+                                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                    <input type="text" id="admin-search-input" placeholder="Tìm họ tên, SĐT, mã HS, quê quán, ghi chú HR..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-medium">
+                                </div>
+                            </div>
+                            <div class="lg:col-span-4">
+                                <select id="admin-filter-company" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-bold bg-white">
+                                    <option value="all">Tất cả công ty đăng ký</option>
+                                </select>
+                            </div>
+                            <div class="lg:col-span-3">
+                                <select id="admin-filter-urgency" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-bold bg-white">
+                                    <option value="all">Mọi thời gian / nhu cầu trọ</option>
+                                    <option value="ngay">⚡ Đi làm ngay</option>
+                                    <option value="tro">🏠 Cần tìm phòng trọ</option>
+                                    <option value="scheduled">📅 Đã có lịch hẹn phỏng vấn</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bulk Actions Floating / Sticky Bar when checkboxes selected -->
+                    <div id="bulk-actions-bar" class="hidden bg-navy-900 text-white rounded-2xl p-3.5 border border-amber-400/50 shadow-lg flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-navy-950 font-extrabold" id="bulk-selected-count">0</span>
+                            <span class="font-bold">hồ sơ đang được chọn</span>
+                            <button type="button" id="btn-bulk-clear-selection" class="text-slate-300 hover:text-white underline text-xs ml-1">Bỏ chọn</button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="bulk-status-select" class="px-3 py-2 rounded-xl bg-white text-navy-900 font-extrabold text-xs outline-none">
+                                <option value="">-- Đổi trạng thái hàng loạt --</option>
+                                <option value="Đã gọi điện">🔵 Chuyển sang: Đã gọi điện</option>
+                                <option value="Hẹn phỏng vấn">🟣 Chuyển sang: Hẹn phỏng vấn</option>
+                                <option value="Đã nhận việc">🟢 Chuyển sang: Đã nhận việc</option>
+                                <option value="Không liên lạc được">🔴 Chuyển sang: Không liên lạc được</option>
+                                <option value="Mới đăng ký">🟡 Chuyển sang: Mới đăng ký</option>
                             </select>
+                            <button type="button" id="btn-bulk-apply-status" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-check-double"></i> Áp dụng
+                            </button>
+                            <button type="button" id="btn-bulk-export-csv" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-excel"></i> Xuất Excel mục chọn
+                            </button>
+                            <button type="button" id="btn-bulk-delete-prompt" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-trash-can"></i> Xóa mục chọn
+                            </button>
                         </div>
-                        <div class="lg:col-span-3">
-                            <select id="admin-filter-urgency" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-bold bg-white">
-                                <option value="all">Mọi thời gian / nhu cầu trọ</option>
-                                <option value="ngay">⚡ Đi làm ngay</option>
-                                <option value="tro">🏠 Cần tìm phòng trọ</option>
-                            </select>
+                    </div>
+
+                    <!-- Bulk Delete Confirm Bar -->
+                    <div id="admin-bulk-delete-confirm-bar" class="hidden bg-red-50 border border-red-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div class="text-sm font-bold text-red-800">
+                            <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>
+                            Xác nhận xóa vĩnh viễn <strong id="bulk-delete-count-label">0</strong> hồ sơ đã chọn khỏi Trạm Máy Chủ?
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" id="btn-confirm-bulk-delete" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs">Xóa tất cả mục chọn</button>
+                            <button type="button" id="btn-cancel-bulk-delete" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-xs">Hủy bỏ</button>
+                        </div>
+                    </div>
+
+                    <!-- Single Delete Confirm Bar -->
+                    <div id="admin-delete-confirm-bar" class="hidden bg-red-50 border border-red-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div class="text-sm font-bold text-red-800">
+                            <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>
+                            Bạn có chắc chắn muốn xóa hồ sơ <strong id="delete-target-label"></strong> khỏi hệ thống không?
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" id="btn-confirm-delete-doc" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs">Xóa vĩnh viễn</button>
+                            <button type="button" id="btn-cancel-delete-doc" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-xs">Hủy bỏ</button>
+                        </div>
+                    </div>
+
+                    <!-- Applicants Table -->
+                    <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">
+                                        <th class="py-3.5 px-3 text-center w-10">
+                                            <input type="checkbox" id="admin-select-all-checkbox" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer" title="Chọn tất cả hồ sơ đang hiển thị">
+                                        </th>
+                                        <th class="py-3.5 px-3">Mã HS / Thời gian</th>
+                                        <th class="py-3.5 px-3">Ứng viên & Tuổi</th>
+                                        <th class="py-3.5 px-3">Liên hệ nhanh</th>
+                                        <th class="py-3.5 px-3">Quê quán & Nhu cầu</th>
+                                        <th class="py-3.5 px-3">Công ty & Ghi chú HR</th>
+                                        <th class="py-3.5 px-3">Lịch hẹn PV</th>
+                                        <th class="py-3.5 px-3">Trạng thái</th>
+                                        <th class="py-3.5 px-3 text-center">Tác vụ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-applicants-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+                            </table>
+                        </div>
+
+                        <div id="admin-empty-state" class="hidden py-14 px-6 text-center">
+                            <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-2xl">
+                                <i class="fa-regular fa-folder-open"></i>
+                            </div>
+                            <p class="text-base font-extrabold text-navy-900">Chưa có hồ sơ ứng viên nào khớp bộ lọc</p>
+                            <p class="text-xs text-slate-500 mt-1">Khi công nhân điền form đăng ký trên web hoặc bạn bấm "+ Thêm Hồ Sơ Mới", hồ sơ sẽ hiện ngay tại đây.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Delete Confirm Bar -->
-                <div id="admin-delete-confirm-bar" class="hidden bg-red-50 border border-red-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-                    <div class="text-sm font-bold text-red-800">
-                        <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>
-                        Bạn có chắc chắn muốn xóa hồ sơ <strong id="delete-target-label"></strong> khỏi hệ thống không?
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button type="button" id="btn-confirm-delete-doc" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs">Xóa vĩnh viễn</button>
-                        <button type="button" id="btn-cancel-delete-doc" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-xs">Hủy bỏ</button>
-                    </div>
-                </div>
-
-                <!-- Applicants Table -->
-                <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">
-                                    <th class="py-3.5 px-4">Mã HS / Thời gian</th>
-                                    <th class="py-3.5 px-4">Ứng viên & Tuổi</th>
-                                    <th class="py-3.5 px-4">Liên hệ nhanh</th>
-                                    <th class="py-3.5 px-4">Quê quán & Nhu cầu</th>
-                                    <th class="py-3.5 px-4">Công ty & Ghi chú</th>
-                                    <th class="py-3.5 px-4">Trạng thái</th>
-                                    <th class="py-3.5 px-4 text-center">Tác vụ</th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-applicants-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
-                        </table>
-                    </div>
-
-                    <div id="admin-empty-state" class="hidden py-14 px-6 text-center">
-                        <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-2xl">
-                            <i class="fa-regular fa-folder-open"></i>
+                <!-- ========================================================= -->
+                <!-- WORKSPACE 2: INTERVIEW SCHEDULE & DORM/SHUTTLE DISPATCH   -->
+                <!-- ========================================================= -->
+                <div id="workspace-view-schedule" class="hidden space-y-5">
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-50 border border-purple-200 text-purple-800 text-[11px] font-extrabold uppercase">
+                                    <i class="fa-solid fa-calendar-check"></i> Bảng Điều Phối Phỏng Vấn & Đưa Đón
+                                </span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-navy-900 mt-1">Lịch Hẹn Phỏng Vấn & Hỗ Trợ Trọ / Xe Đưa Đón</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Danh sách ứng viên đã hẹn phỏng vấn, đã gọi điện hoặc có nhu cầu tìm phòng trọ gần cổng KCN Châu Sơn.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <select id="schedule-filter-mode" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-extrabold bg-slate-50 outline-none">
+                                    <option value="all">Tất cả ứng viên cần điều phối</option>
+                                    <option value="has_date">📅 Đã chốt ngày/giờ hẹn phỏng vấn</option>
+                                    <option value="need_dorm">🏠 Cần hỗ trợ tìm phòng trọ</option>
+                                    <option value="need_shuttle">🚌 Cần xe đưa đón / đi cùng nhóm</option>
+                                </select>
+                            </div>
                         </div>
-                        <p class="text-base font-extrabold text-navy-900">Chưa có hồ sơ ứng viên nào khớp bộ lọc</p>
-                        <p class="text-xs text-slate-500 mt-1">Khi công nhân điền form đăng ký trên web, hồ sơ sẽ hiện ngay lập tức tại đây.</p>
+
+                        <div id="schedule-cards-grid" class="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                        <div id="schedule-empty-state" class="hidden py-12 text-center">
+                            <p class="text-base font-extrabold text-navy-900">Chưa có ứng viên nào trong danh sách điều phối</p>
+                            <p class="text-xs text-slate-500 mt-1">Bấm <strong>"Chăm sóc / Lịch PV"</strong> ở bất kỳ hồ sơ nào để đặt giờ hẹn phỏng vấn, lịch sẽ tự động hiện tại đây.</p>
+                        </div>
                     </div>
                 </div>
+
+                <!-- ========================================================= -->
+                <!-- WORKSPACE 3: ZALO / SMS MESSAGE TEMPLATES HUB             -->
+                <!-- ========================================================= -->
+                <div id="workspace-view-templates" class="hidden space-y-5">
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-[11px] font-extrabold uppercase">
+                                    <i class="fa-solid fa-paper-plane"></i> Trợ Lý Soạn Tin Nhắn HR
+                                </span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-navy-900 mt-1">Kho Tin Nhắn Mẫu Zalo / SMS Chuẩn KCN Châu Sơn</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Chọn tên ứng viên bên dưới để hệ thống <strong>tự động điền tên, SĐT, công ty & giờ hẹn</strong> vào tất cả mẫu tin nhắn!</p>
+                            </div>
+
+                            <div class="w-full lg:w-96">
+                                <label for="template-applicant-picker" class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Chọn ứng viên để điền tự động:</label>
+                                <select id="template-applicant-picker" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-300 bg-sky-50/60 text-xs sm:text-sm font-extrabold text-navy-900 outline-none">
+                                    <option value="">-- Dùng tên mẫu mặc định (Anh/Chị) --</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="zalo-templates-grid" class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- WORKSPACE 4: RECRUITMENT ANALYTICS & FACTORY TARGETS      -->
+                <!-- ========================================================= -->
+                <div id="workspace-view-analytics" class="hidden space-y-5">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <!-- Company Distribution Bar Chart -->
+                        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-extrabold text-navy-900">Phân Bổ Hồ Sơ Theo 12 Nhà Máy KCN Châu Sơn</h3>
+                                    <p class="text-xs text-slate-500">Thống kê thời gian thực số lượng công nhân đăng ký vào từng công ty</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold">12 Nhà máy</span>
+                            </div>
+                            <div id="analytics-company-bars" class="space-y-3"></div>
+                        </div>
+
+                        <!-- Funnel & Hometown Stats -->
+                        <div class="lg:col-span-5 space-y-5">
+                            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs">
+                                <h3 class="text-base sm:text-lg font-extrabold text-navy-900 mb-3">Phễu Chuyển Đổi Tuyển Dụng</h3>
+                                <div id="analytics-funnel-box" class="space-y-3"></div>
+                            </div>
+
+                            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs">
+                                <h3 class="text-base sm:text-lg font-extrabold text-navy-900 mb-3">Top Khu Vực / Quê Quán Ứng Viên</h3>
+                                <div id="analytics-hometown-box" class="space-y-2.5"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
 
-    <!-- MODAL 5: Applicant Full Information & Quick Actions Modal -->
+    <!-- MODAL 5: Applicant Full Information, Interview Scheduling & HR Care Modal -->
     <div id="applicant-detail-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-xs">
-        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
-            <div class="bg-navy-950 text-white px-6 py-4 flex items-start justify-between gap-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="bg-navy-950 text-white px-6 py-4 flex items-start justify-between gap-4 sticky top-0 z-10">
                 <div>
                     <div class="flex items-center gap-2">
                         <span id="app-modal-code" class="px-2.5 py-0.5 rounded-lg bg-amber-400 text-navy-950 text-xs font-extrabold">CS-0000</span>
@@ -1161,44 +1332,156 @@
                         <span class="block text-[11px] font-extrabold text-slate-500 uppercase">Công ty & Vị trí đăng ký</span>
                         <span id="app-modal-company" class="block text-sm font-extrabold text-navy-900 mt-0.5"></span>
                     </div>
-                    <div>
-                        <span class="block text-[11px] font-extrabold text-slate-500 uppercase">Thời gian đi làm / Ca làm / Trọ</span>
-                        <span id="app-modal-starttime" class="block text-xs font-extrabold text-teal-700 mt-0.5"></span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                        <div>
+                            <span class="block text-[11px] font-extrabold text-slate-500 uppercase">Thời gian đi làm / Ca</span>
+                            <span id="app-modal-starttime" class="block text-xs font-extrabold text-teal-700 mt-0.5"></span>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] font-extrabold text-slate-500 uppercase">Ghi chú ứng viên</span>
+                            <span id="app-modal-note" class="block text-xs font-bold text-slate-700 mt-0.5"></span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-                    <span class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Ghi chú / Kinh nghiệm ứng viên</span>
-                    <p id="app-modal-note" class="text-sm text-slate-700 font-medium"></p>
-                </div>
+                <!-- HR Care & Interview Scheduling Section -->
+                <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-amber-900 uppercase flex items-center gap-1.5">
+                            <i class="fa-solid fa-clipboard-check text-orange-600"></i> Chăm Sóc Nội Bộ & Xếp Lịch Phỏng Vấn (Chị Dung)
+                        </span>
+                        <span id="app-modal-saved-badge" class="hidden text-[11px] font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">✓ Đã lưu đồng bộ</span>
+                    </div>
 
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
-                    <label for="app-modal-status-select" class="text-xs font-extrabold text-navy-900 uppercase">Cập nhật trạng thái hồ sơ:</label>
-                    <select id="app-modal-status-select" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-extrabold bg-white outline-none">
-                        <option value="Mới đăng ký">🟡 Mới đăng ký</option>
-                        <option value="Đã gọi điện">🔵 Đã gọi điện</option>
-                        <option value="Hẹn phỏng vấn">🟣 Hẹn phỏng vấn</option>
-                        <option value="Đã nhận việc">🟢 Đã nhận việc</option>
-                        <option value="Không liên lạc được">🔴 Không liên lạc được</option>
-                    </select>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="app-modal-status-select" class="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">Trạng thái xử lý</label>
+                            <select id="app-modal-status-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-extrabold bg-white outline-none">
+                                <option value="Mới đăng ký">🟡 Mới đăng ký</option>
+                                <option value="Đã gọi điện">🔵 Đã gọi điện</option>
+                                <option value="Hẹn phỏng vấn">🟣 Hẹn phỏng vấn</option>
+                                <option value="Đã nhận việc">🟢 Đã nhận việc</option>
+                                <option value="Không liên lạc được">🔴 Không liên lạc được</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="app-modal-interview-date" class="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">Ngày & Giờ hẹn phỏng vấn</label>
+                            <input type="text" id="app-modal-interview-date" placeholder="VD: 07h30 Sáng mai - Cổng 1 KCN" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white outline-none focus:border-emerald-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="app-modal-hr-note" class="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">Ghi chú chăm sóc nội bộ của HR (Phòng trọ, người đi cùng, giấy tờ...)</label>
+                        <textarea id="app-modal-hr-note" rows="2" placeholder="VD: Đã gọi chốt lịch sáng mai 7h30 đón ở cổng KCN Châu Sơn, đi cùng 1 bạn nữ, cần tìm trọ gần chợ Châu Sơn..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-medium bg-white outline-none focus:border-emerald-500"></textarea>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <button type="button" id="btn-save-hr-care" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-850 text-amber-300 font-extrabold text-xs flex items-center gap-1.5 shadow-xs">
+                            <i class="fa-solid fa-floppy-disk"></i> Lưu lịch hẹn & Ghi chú HR
+                        </button>
+                        <button type="button" id="btn-send-zalo-invite-direct" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-xs">
+                            <span class="px-1 py-0.2 rounded bg-white text-sky-600 text-[9px] font-extrabold">Zalo</span> Gửi thư mời PV qua Zalo
+                        </button>
+                    </div>
                 </div>
 
                 <p id="app-modal-copied-msg" class="hidden text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
-                    ✓ Đã sao chép đầy đủ thông tin hồ sơ ứng viên!
+                    ✓ Đã sao chép nội dung!
                 </p>
             </div>
 
-            <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex flex-wrap items-center gap-2">
-                <a id="app-modal-call-btn" href="tel:0983269060" class="flex-1 min-w-[120px] py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs text-center flex items-center justify-center gap-1.5">
+            <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex flex-wrap items-center gap-2 sticky bottom-0">
+                <a id="app-modal-call-btn" href="tel:0983269060" class="flex-1 min-w-[110px] py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs text-center flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-phone"></i> Gọi điện
                 </a>
-                <a id="app-modal-zalo-btn" href="https://zalo.me/0983269060" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[120px] py-3 px-4 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs text-center flex items-center justify-center gap-1.5">
+                <a id="app-modal-zalo-btn" href="https://zalo.me/0983269060" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[110px] py-3 px-4 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs text-center flex items-center justify-center gap-1.5">
                     <span>Mở Zalo</span>
                 </a>
-                <button type="button" id="app-modal-copy-btn" class="py-3 px-4 rounded-2xl bg-navy-900 hover:bg-navy-850 text-amber-300 font-extrabold text-xs flex items-center justify-center gap-1.5">
+                <button type="button" id="app-modal-copy-btn" class="py-3 px-4 rounded-2xl bg-slate-200 hover:bg-slate-300 text-navy-900 font-extrabold text-xs flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-copy"></i> Sao chép HS
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL 6: Manual Applicant Entry Modal inside Server Station -->
+    <div id="manual-entry-modal" class="fixed inset-0 z-[75] hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="bg-gradient-to-r from-navy-900 to-teal-900 text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <span class="inline-block px-2 py-0.5 rounded bg-amber-400 text-navy-950 text-[10px] font-extrabold uppercase">Nhập Hồ Sơ Tại Trạm Máy Chủ</span>
+                    <h3 class="text-lg font-extrabold mt-0.5">Thêm Ứng Viên Mới (Gọi Điện / Nhắn Zalo)</h3>
+                </div>
+                <button type="button" id="close-manual-entry-modal" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="manual-entry-form" class="p-6 space-y-4 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-extrabold text-navy-900 uppercase mb-1">Họ và tên công nhân <span class="text-red-600">*</span></label>
+                        <input type="text" id="man-fullname" required placeholder="VD: Nguyễn Thị Lan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-navy-900 uppercase mb-1">Số điện thoại / Zalo <span class="text-red-600">*</span></label>
+                        <input type="tel" id="man-phone" required placeholder="VD: 0987654321" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold text-navy-900 uppercase mb-1">Năm sinh <span class="text-red-600">*</span></label>
+                        <input type="number" id="man-birthyear" min="1970" max="2008" value="1995" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-navy-900 uppercase mb-1">Giới tính</label>
+                        <select id="man-gender" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-bold bg-white outline-none">
+                            <option value="Nữ">Nữ</option>
+                            <option value="Nam">Nam</option>
+                        </select>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <label class="block text-xs font-extrabold text-navy-900 uppercase mb-1">Quê quán <span class="text-red-600">*</span></label>
+                        <input type="text" id="man-hometown" required placeholder="VD: Phủ Lý, Hà Nam" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-navy-900 uppercase mb-1">Công ty đăng ký</label>
+                    <select id="man-company" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50/40 font-extrabold text-navy-900 outline-none">
+                        <option value="Tư vấn vị trí phù hợp nhất tại KCN Châu Sơn">⭐ Tư vấn vị trí phù hợp nhất tại KCN Châu Sơn</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-extrabold text-navy-900 uppercase mb-1">Trạng thái ban đầu</label>
+                        <select id="man-status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-extrabold bg-white outline-none">
+                            <option value="Hẹn phỏng vấn">🟣 Hẹn phỏng vấn luôn</option>
+                            <option value="Đã gọi điện">🔵 Đã gọi điện tư vấn</option>
+                            <option value="Mới đăng ký">🟡 Mới đăng ký</option>
+                            <option value="Đã nhận việc">🟢 Đã nhận việc</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-navy-900 uppercase mb-1">Ngày/Giờ hẹn PV (Nếu có)</label>
+                        <input type="text" id="man-interview-date" placeholder="VD: 07h30 Sáng mai - Cổng KCN" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-navy-900 uppercase mb-1">Ghi chú chăm sóc HR (Ca làm, trọ, người đi cùng...)</label>
+                    <input type="text" id="man-hr-note" placeholder="VD: Công nhân gọi trực tiếp, đi làm ngay ca ngày, cần tìm trọ..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-medium outline-none">
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button type="button" id="btn-cancel-manual-entry" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs">Hủy</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-md">
+                        <i class="fa-solid fa-circle-plus"></i> Lưu Hồ Sơ Vào Trạm Máy Chủ
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -1259,11 +1542,13 @@
         let pendingDeleteDocId = null;
         let pendingDeleteCode = null;
         let activeAdminTab = 'all';
+        let activeWorkspace = 'applicants';
         let activeDetailApplicant = null;
         let isInitialApplicantsLoaded = false;
         let isInitialRelayLoaded = false;
         const knownApplicantIds = new Set();
         const knownApplicantCodes = new Set(backupApplicantsList.map(x => x.code).filter(Boolean));
+        const selectedApplicantCodes = new Set();
 
         // All 12 companies & job roles in Chau Son Industrial Park, Ha Nam
         const JOBS_DATA = [
@@ -1497,6 +1782,53 @@
             }
         ];
 
+        const ZALO_TEMPLATES = [
+            {
+                id: 'tpl-invite-pv',
+                tag: 'Mời Phỏng Vấn',
+                tagColor: 'bg-purple-100 text-purple-800',
+                title: 'Thư mời phỏng vấn trực tiếp tại cổng KCN Châu Sơn',
+                buildText: (app) => {
+                    const name = app ? app.fullname : 'Anh/Chị';
+                    const comp = app ? app.company : 'nhà máy tại KCN Châu Sơn';
+                    const time = (app && app.interviewDate) ? app.interviewDate : '07h30 sáng mai';
+                    return `Chào bạn ${name}, chị là Nguyễn Dung phụ trách tuyển dụng KCN Châu Sơn (0983.269.060).\nChị đã tiếp nhận hồ sơ đăng ký vào ${comp} của em.\n⏰ Lịch hẹn phỏng vấn: ${time}.\n📍 Địa điểm đón: Cổng chính KCN Châu Sơn, TP. Phủ Lý, Hà Nam (tới nơi gọi chị 0983.269.060 chị ra đón trực tiếp vào làm thủ tục, không mất phí).\n📄 Giấy tờ cần mang: CCCD gốc (và bút viết). Em xác nhận giúp chị nhé!`;
+                }
+            },
+            {
+                id: 'tpl-docs-guide',
+                tag: 'Hướng Dẫn Hồ Sơ',
+                tagColor: 'bg-emerald-100 text-emerald-800',
+                title: 'Hướng dẫn giấy tờ đi làm & bổ sung hồ sơ gốc',
+                buildText: (app) => {
+                    const name = app ? app.fullname : 'Em';
+                    return `Chào ${name}, chị Nguyễn Dung gửi danh sách giấy tờ đi làm tại KCN Châu Sơn:\n1. Đi phỏng vấn ngay: Chỉ cần mang CCCD gốc (hoặc ảnh chụp 2 mặt rõ nét).\n2. Hồ sơ giấy bổ sung sau khi đỗ (trong 7 - 15 ngày):\n- Sơ yếu lý lịch có xác nhận địa phương\n- Giấy khám sức khỏe tuyến huyện trở lên\n- 02 bản photo CCCD công chứng + Giấy xác nhận cư trú\n- 04 ảnh thẻ 3x4 nền xanh/trắng.\nCó vướng mắc giấy tờ nào nhắn Zalo chị hỗ trợ ngay nhé!`;
+                }
+            },
+            {
+                id: 'tpl-dorm-support',
+                tag: 'Hỗ Trợ Nhà Trọ',
+                tagColor: 'bg-amber-100 text-amber-800',
+                title: 'Thông báo hỗ trợ phòng trọ khép kín sát cổng KCN',
+                buildText: (app) => {
+                    const name = app ? app.fullname : 'Em';
+                    const comp = app ? app.company : 'công ty tại KCN Châu Sơn';
+                    return `Chào ${name}, chị Nguyễn Dung đã ghi nhận nhu cầu tìm phòng trọ gần ${comp} của em.\nBên chị có sẵn danh sách dãy trọ khép kín, sạch sẽ, an ninh tốt ngay sát cổng KCN Châu Sơn (đi bộ 3-5 phút tới xưởng, giá bình dân từ 800k - 1.2tr/tháng, có thể ở ghép).\nHôm lên phỏng vấn chị sẽ dẫn em đi xem phòng trực tiếp luôn nhé!`;
+                }
+            },
+            {
+                id: 'tpl-congrats-hired',
+                tag: 'Chúc Mừng Đỗ PV',
+                tagColor: 'bg-sky-100 text-sky-800',
+                title: 'Chúc mừng đỗ phỏng vấn & dặn dò ngày nhận việc đầu tiên',
+                buildText: (app) => {
+                    const name = app ? app.fullname : 'Em';
+                    const comp = app ? app.company : 'nhà máy KCN Châu Sơn';
+                    return `Chúc mừng ${name} đã đỗ phỏng vấn tại ${comp}! 🎉\nNgày đầu đi nhận việc em nhớ đi sớm 15 phút, mặc trang phục gọn gàng, mang theo CCCD gốc để nhận thẻ từ và đồng phục.\nTrong quá trình làm việc có bất kỳ vấn đề gì về ca làm, lương thưởng hay xe đưa đón cứ gọi/nhắn Zalo cho chị Nguyễn Dung (0983.269.060) hỗ trợ suốt quá trình làm việc nhé!`;
+                }
+            }
+        ];
+
         const LIVE_TICKER_MESSAGES = [
             '🎉 Bạn Nguyễn Văn Hùng (24 tuổi) vừa đăng ký vào Honda Lock Việt Nam • 2 phút trước',
             '⚡ Chị Trần Thị Mai (31 tuổi, Phủ Lý) vừa đăng ký vào Sumi Việt Nam • 5 phút trước',
@@ -1592,8 +1924,8 @@
                 tempInput.select();
                 document.execCommand('copy');
                 document.body.removeChild(tempInput);
-                if (feedbackBtnLabelEl) {
-                    feedbackBtnLabelEl.textContent = '✓ Đã sao chép đường link!';
+                if (feedbackBtnLabelEl && defaultText) {
+                    feedbackBtnLabelEl.textContent = '✓ Đã sao chép!';
                     setTimeout(() => {
                         feedbackBtnLabelEl.textContent = defaultText;
                     }, 2200);
@@ -1714,7 +2046,7 @@
                 await fetch(NTFY_PUBSUB_URL, {
                     method: 'POST',
                     headers: {
-                        'Title': `Ho so moi KCN Chau Son: ${payloadObj.code || ''}`,
+                        'Title': `Ho so KCN Chau Son: ${payloadObj.code || ''}`,
                         'Tags': 'briefcase,bell'
                     },
                     body: JSON.stringify(envelope)
@@ -1739,26 +2071,31 @@
                 const isBrandNew = code && !knownApplicantCodes.has(code);
                 if (code) knownApplicantCodes.add(code);
                 upsertRemoteRelayApplicant(item);
-                renderAdminDashboard();
+                refreshAllServerViews();
 
                 if (triggerAlert && isBrandNew) {
                     playTingSound(false);
                     showNewApplicantToast(item);
                 }
+            } else if (envelope.type === 'UPDATE_APPLICANT') {
+                upsertRemoteRelayApplicant(item);
+                refreshAllServerViews();
             } else if (envelope.type === 'UPDATE_STATUS') {
+                const patch = { status: item.status };
                 const target = remoteRelayApplicantsList.find(a => a.code === item.code || a.id === item.id);
-                if (target) target.status = item.status;
+                if (target) Object.assign(target, patch);
                 const bTarget = backupApplicantsList.find(a => a.code === item.code || a.id === item.id);
                 if (bTarget) {
-                    bTarget.status = item.status;
+                    Object.assign(bTarget, patch);
                     saveBackupApplicants(backupApplicantsList);
                 }
-                renderAdminDashboard();
+                refreshAllServerViews();
             } else if (envelope.type === 'DELETE_APPLICANT') {
                 remoteRelayApplicantsList = remoteRelayApplicantsList.filter(a => a.code !== item.code && a.id !== item.id);
                 backupApplicantsList = backupApplicantsList.filter(a => a.code !== item.code && a.id !== item.id);
                 saveBackupApplicants(backupApplicantsList);
-                renderAdminDashboard();
+                selectedApplicantCodes.delete(item.code);
+                refreshAllServerViews();
             }
         }
 
@@ -1883,7 +2220,6 @@
             });
         }
 
-        // 5-second alert bell cadence
         function playTingSound(forceTest = false) {
             if (!soundAlertEnabled && !forceTest) return;
             try {
@@ -1936,11 +2272,11 @@
             if (soundAlertEnabled) {
                 btn.className = 'px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs flex items-center gap-1.5 shadow-xs transition-colors';
                 icon.className = 'fa-solid fa-bell';
-                label.textContent = 'Chuông: BẬT';
+                label.textContent = 'Chuông báo: BẬT';
             } else {
                 btn.className = 'px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-300 font-bold text-xs flex items-center gap-1.5 transition-colors';
                 icon.className = 'fa-solid fa-bell-slash';
-                label.textContent = 'Chuông: TẮT';
+                label.textContent = 'Chuông báo: TẮT';
             }
         }
 
@@ -2187,7 +2523,7 @@
                     items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
                     cloudApplicantsList = items;
                     items.forEach((item) => upsertBackupApplicant(item));
-                    renderAdminDashboard();
+                    refreshAllServerViews();
 
                     if (newestNewApplicant) {
                         playTingSound(false);
@@ -2357,12 +2693,19 @@
         function populateCompanySelect() {
             const selectEl = document.getElementById('inp-company');
             const adminFilterEl = document.getElementById('admin-filter-company');
+            const manualCompanyEl = document.getElementById('man-company');
             JOBS_DATA.forEach(job => {
                 if (selectEl) {
                     const opt = document.createElement('option');
                     opt.value = `${job.company} (${job.salaryText})`;
                     opt.textContent = `${job.company} — ${job.salaryText}`;
                     selectEl.appendChild(opt);
+                }
+                if (manualCompanyEl) {
+                    const mOpt = document.createElement('option');
+                    mOpt.value = `${job.company} (${job.salaryText})`;
+                    mOpt.textContent = `${job.company} — ${job.salaryText}`;
+                    manualCompanyEl.appendChild(mOpt);
                 }
                 if (adminFilterEl) {
                     const fOpt = document.createElement('option');
@@ -2465,6 +2808,38 @@
             draw();
         }
 
+        async function persistApplicantRecord(record) {
+            const localId = 'local-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+            upsertBackupApplicant({ id: localId, ...record });
+            knownApplicantCodes.add(record.code);
+            upsertRemoteRelayApplicant(record);
+            publishRecordToInternetRelay('NEW_APPLICANT', record);
+
+            try {
+                if (db && auth && !currentUser) {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    currentUser = auth.currentUser;
+                }
+
+                if (db && currentUser) {
+                    const applicantsCol = collection(db, 'artifacts', appId, 'public', 'data', 'applicants');
+                    const docRef = await addDoc(applicantsCol, {
+                        ...record,
+                        createdAt: serverTimestamp(),
+                        uid: currentUser.uid
+                    });
+                    upsertBackupApplicant({ id: docRef.id, ...record });
+                }
+            } catch (err) {
+                console.error('Cloud persist error:', err);
+            }
+            refreshAllServerViews();
+        }
+
         async function handleFormSubmit(e) {
             e.preventDefault();
 
@@ -2510,15 +2885,14 @@
                 starttime,
                 company,
                 note: note || 'Không có',
+                hrNote: '',
+                interviewDate: '',
                 status: 'Mới đăng ký',
                 submittedAt: nowStr,
                 createdAtMs: Date.now()
             };
 
             lastSubmittedApplicant = record;
-
-            const localId = 'local-' + Date.now();
-            upsertBackupApplicant({ id: localId, ...record });
 
             document.getElementById('receipt-code-badge').textContent = `MÃ HỒ SƠ: ${record.code}`;
             document.getElementById('receipt-summary-card').innerHTML = `
@@ -2551,38 +2925,10 @@
             historyList.prepend(itemCard);
             document.getElementById('worker-apply-form').reset();
 
-            try {
-                knownApplicantCodes.add(code);
-                upsertRemoteRelayApplicant(record);
-                publishRecordToInternetRelay('NEW_APPLICANT', record);
+            await persistApplicantRecord(record);
 
-                if (db && auth && !currentUser) {
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
-                    }
-                    currentUser = auth.currentUser;
-                }
-
-                if (db && currentUser) {
-                    const applicantsCol = collection(db, 'artifacts', appId, 'public', 'data', 'applicants');
-                    const docRef = await addDoc(applicantsCol, {
-                        ...record,
-                        createdAt: serverTimestamp(),
-                        uid: currentUser.uid
-                    });
-                    upsertBackupApplicant({ id: docRef.id, ...record });
-                } else {
-                    renderAdminDashboard();
-                }
-            } catch (err) {
-                console.error('Error saving applicant:', err);
-                renderAdminDashboard();
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>GỬI HỒ SƠ ĐĂNG KÝ ĐI LÀM</span>';
-            }
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>GỬI HỒ SƠ ĐĂNG KÝ ĐI LÀM</span>';
         }
 
         function handleZaloQuickSend() {
@@ -2590,25 +2936,17 @@
             const r = lastSubmittedApplicant;
             const msg = `Chào chị Nguyễn Dung, em đăng ký đi làm KCN Châu Sơn:\n- Mã HS: ${r.code}\n- Họ tên: ${r.fullname} (${r.gender}, SN ${r.birthyear})\n- SĐT: ${r.phone}\n- Quê quán: ${r.hometown}\n- Công ty: ${r.company}\n- Thời gian: ${r.starttime}\n- Ghi chú: ${r.note}`;
 
-            try {
-                const tempInput = document.createElement('textarea');
-                tempInput.value = msg;
-                tempInput.style.position = 'fixed';
-                tempInput.style.opacity = '0';
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand('copy');
-                document.body.removeChild(tempInput);
-                document.getElementById('zalo-copied-alert').classList.remove('hidden');
-            } catch (err) {
-                console.warn('Copy fallback:', err);
-            }
+            copyTextSafe(msg, null, '');
+            document.getElementById('zalo-copied-alert').classList.remove('hidden');
 
             setTimeout(() => {
                 window.open('https://zalo.me/0983269060', '_blank', 'noopener,noreferrer');
             }, 400);
         }
 
+        // =========================================================================
+        // SERVER STATION WORKSPACES & MULTI-TASK MANAGEMENT
+        // =========================================================================
         function openAdminLoginModal() {
             const modal = document.getElementById('admin-login-modal');
             const errEl = document.getElementById('admin-login-error');
@@ -2648,7 +2986,7 @@
             getAudioContext();
             updateSoundToggleUI();
             requestScreenWakeLock();
-            renderAdminDashboard();
+            refreshAllServerViews();
             try {
                 window.history.replaceState({}, '', getDedicatedServerURL());
             } catch (_) {}
@@ -2665,6 +3003,66 @@
             try {
                 window.history.replaceState({}, '', getCleanWorkerURL());
             } catch (_) {}
+        }
+
+        function switchServerWorkspace(wsName) {
+            activeWorkspace = wsName;
+            document.querySelectorAll('.workspace-nav-btn').forEach(btn => {
+                const isAct = btn.dataset.workspace === wsName;
+                btn.classList.toggle('active', isAct);
+                if (!isAct) {
+                    btn.classList.add('bg-white/5', 'text-slate-200');
+                } else {
+                    btn.classList.remove('bg-white/5', 'text-slate-200');
+                }
+            });
+
+            ['applicants', 'schedule', 'templates', 'analytics'].forEach(key => {
+                const view = document.getElementById(`workspace-view-${key}`);
+                if (view) view.classList.toggle('hidden', key !== wsName);
+            });
+
+            refreshAllServerViews();
+        }
+
+        function refreshAllServerViews() {
+            updateServerKPIs();
+            renderAdminDashboard();
+            renderScheduleWorkspace();
+            renderZaloTemplatesWorkspace();
+            renderAnalyticsWorkspace();
+        }
+
+        function updateServerKPIs() {
+            const allApplicants = getMergedApplicantsList();
+            const total = allApplicants.length;
+            const todayStr = new Date().toLocaleDateString('vi-VN');
+            const todayCount = allApplicants.filter(a => (a.submittedAt || '').includes(todayStr)).length;
+            const pending = allApplicants.filter(a => !a.status || a.status === 'Mới đăng ký').length;
+            const followup = allApplicants.filter(a => a.status === 'Đã gọi điện' || a.status === 'Hẹn phỏng vấn').length;
+            const hired = allApplicants.filter(a => a.status === 'Đã nhận việc').length;
+            const unreachable = allApplicants.filter(a => a.status === 'Không liên lạc được').length;
+            const scheduledCount = allApplicants.filter(a => (a.interviewDate && a.interviewDate.trim() !== '') || a.status === 'Hẹn phỏng vấn').length;
+            const convRate = total > 0 ? Math.round((hired / total) * 100) : 0;
+
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+            setText('stat-total', total);
+            setText('stat-today', todayCount);
+            setText('stat-pending', pending);
+            setText('stat-contacted', followup);
+            setText('stat-scheduled-count', scheduledCount);
+            setText('stat-hired', hired);
+            setText('stat-conversion-rate', `${convRate}%`);
+
+            setText('tab-count-all', total);
+            setText('tab-count-new', pending);
+            setText('tab-count-followup', followup);
+            setText('tab-count-hired', hired);
+            setText('tab-count-unreachable', unreachable);
+            setText('ws-badge-schedule', scheduledCount);
         }
 
         function getStatusBadgeStyle(status) {
@@ -2689,6 +3087,381 @@
             return age > 0 && age < 90 ? `${age} tuổi` : '';
         }
 
+        function updateBulkActionBarUI() {
+            const bar = document.getElementById('bulk-actions-bar');
+            const countEl = document.getElementById('bulk-selected-count');
+            if (!bar || !countEl) return;
+            const count = selectedApplicantCodes.size;
+            countEl.textContent = count;
+            bar.classList.toggle('hidden', count === 0);
+        }
+
+        window.toggleSelectApplicantRow = function(code, isChecked) {
+            if (isChecked) {
+                selectedApplicantCodes.add(code);
+            } else {
+                selectedApplicantCodes.delete(code);
+            }
+            updateBulkActionBarUI();
+        };
+
+        function getFilteredAdminApplicants() {
+            const allApplicants = getMergedApplicantsList();
+            const searchVal = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
+            const companyFilter = document.getElementById('admin-filter-company')?.value || 'all';
+            const urgencyFilter = document.getElementById('admin-filter-urgency')?.value || 'all';
+
+            return allApplicants.filter(a => {
+                const currentStatus = a.status || 'Mới đăng ký';
+                let matchTab = true;
+                if (activeAdminTab === 'followup') {
+                    matchTab = currentStatus === 'Đã gọi điện' || currentStatus === 'Hẹn phỏng vấn';
+                } else if (activeAdminTab !== 'all') {
+                    matchTab = currentStatus === activeAdminTab;
+                }
+
+                const matchSearch = !searchVal ||
+                    (a.fullname || '').toLowerCase().includes(searchVal) ||
+                    (a.phone || '').toLowerCase().includes(searchVal) ||
+                    (a.code || '').toLowerCase().includes(searchVal) ||
+                    (a.hometown || '').toLowerCase().includes(searchVal) ||
+                    (a.note || '').toLowerCase().includes(searchVal) ||
+                    (a.hrNote || '').toLowerCase().includes(searchVal) ||
+                    (a.interviewDate || '').toLowerCase().includes(searchVal);
+
+                const matchCompany = companyFilter === 'all' || (a.company || '').includes(companyFilter);
+
+                const startLower = `${a.starttime || ''} ${a.note || ''} ${a.hrNote || ''}`.toLowerCase();
+                let matchUrgency = true;
+                if (urgencyFilter === 'ngay') {
+                    matchUrgency = startLower.includes('ngay');
+                } else if (urgencyFilter === 'tro') {
+                    matchUrgency = startLower.includes('trọ');
+                } else if (urgencyFilter === 'scheduled') {
+                    matchUrgency = Boolean(a.interviewDate && a.interviewDate.trim() !== '') || currentStatus === 'Hẹn phỏng vấn';
+                }
+
+                return matchTab && matchSearch && matchCompany && matchUrgency;
+            });
+        }
+
+        function renderAdminDashboard() {
+            const tbody = document.getElementById('admin-applicants-tbody');
+            const emptyState = document.getElementById('admin-empty-state');
+            if (!tbody) return;
+
+            const filtered = getFilteredAdminApplicants();
+            const countEl = document.getElementById('admin-filtered-count');
+            if (countEl) countEl.textContent = filtered.length;
+
+            const selectAllCb = document.getElementById('admin-select-all-checkbox');
+            if (selectAllCb) {
+                selectAllCb.checked = filtered.length > 0 && filtered.every(a => selectedApplicantCodes.has(a.code));
+            }
+            updateBulkActionBarUI();
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                return;
+            }
+            if (emptyState) emptyState.classList.add('hidden');
+
+            const statusOptions = ['Mới đăng ký', 'Đã gọi điện', 'Hẹn phỏng vấn', 'Đã nhận việc', 'Không liên lạc được'];
+
+            tbody.innerHTML = filtered.map(a => {
+                const currentStatus = a.status || 'Mới đăng ký';
+                const badgeStyle = getStatusBadgeStyle(currentStatus);
+                const ageText = computeAgeFromYear(a.birthyear);
+                const safeId = (a.id || '').replace(/'/g, "\\'");
+                const safeCode = (a.code || '').replace(/'/g, "\\'");
+                const safeLabel = `${a.code || ''} - ${a.fullname || ''}`.replace(/'/g, "\\'");
+                const hasNote = a.note && a.note.trim() !== '' && a.note !== 'Không có';
+                const hasHrNote = a.hrNote && a.hrNote.trim() !== '';
+                const hasInterview = a.interviewDate && a.interviewDate.trim() !== '';
+                const isChecked = selectedApplicantCodes.has(a.code);
+
+                return `
+                    <tr class="hover:bg-slate-50/90 transition-colors ${isChecked ? 'bg-emerald-50/50' : ''}">
+                        <td class="py-3.5 px-3 align-top text-center">
+                            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSelectApplicantRow('${safeCode}', this.checked)" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer mt-1">
+                        </td>
+                        <td class="py-3.5 px-3 align-top whitespace-nowrap">
+                            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-navy-900 text-amber-300 text-xs font-extrabold">${a.code || 'CS-MỚI'}</span>
+                            <div class="text-[11px] text-slate-400 mt-1">${a.submittedAt || ''}</div>
+                        </td>
+                        <td class="py-3.5 px-3 align-top">
+                            <div class="font-extrabold text-navy-900">${a.fullname || ''}</div>
+                            <div class="text-xs text-slate-500 mt-0.5">
+                                SN ${a.birthyear || ''}${ageText ? ` • <strong class="text-slate-700">${ageText}</strong>` : ''} • ${a.gender || ''}
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-3 align-top whitespace-nowrap">
+                            <div class="font-extrabold text-orange-600 text-sm">${a.phone || ''}</div>
+                            <div class="flex items-center gap-1.5 mt-1.5">
+                                <a href="tel:${a.phone || ''}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold inline-flex items-center gap-1">
+                                    <i class="fa-solid fa-phone"></i> Gọi
+                                </a>
+                                <a href="https://zalo.me/${a.phone || ''}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-[11px] font-extrabold inline-flex items-center gap-1">
+                                    Zalo
+                                </a>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-3 align-top text-xs font-semibold text-slate-700">
+                            <div class="font-bold text-navy-900">${a.hometown || ''}</div>
+                            <div class="inline-block mt-1 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
+                                ${a.starttime || 'Đi làm ngay'}
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-3 align-top max-w-xs space-y-1">
+                            <div class="text-xs font-extrabold text-navy-900">${a.company || ''}</div>
+                            ${hasNote ? `<div class="text-[11px] text-slate-600 bg-slate-100 rounded-lg px-2 py-0.5">CN: ${a.note}</div>` : ''}
+                            ${hasHrNote ? `<div class="text-[11px] text-amber-950 bg-amber-100/90 border border-amber-300 rounded-lg px-2 py-1 font-bold"><i class="fa-solid fa-user-pen mr-1 text-orange-600"></i>HR: ${a.hrNote}</div>` : ''}
+                        </td>
+                        <td class="py-3.5 px-3 align-top whitespace-nowrap">
+                            ${hasInterview
+                                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-purple-50 border border-purple-200 text-purple-800 text-[11px] font-extrabold"><i class="fa-regular fa-clock"></i> ${a.interviewDate}</span>`
+                                : `<button type="button" onclick="openApplicantInfoModal('${safeCode}')" class="text-[11px] font-bold text-slate-400 hover:text-purple-700 underline">+ Đặt lịch PV</button>`
+                            }
+                        </td>
+                        <td class="py-3.5 px-3 align-top whitespace-nowrap">
+                            <select onchange="updateApplicantStatus('${safeId}', '${safeCode}', this.value)" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold outline-none cursor-pointer ${badgeStyle}">
+                                ${statusOptions.map(opt => `<option value="${opt}" ${opt === currentStatus ? 'selected' : ''}>${opt}</option>`).join('')}
+                            </select>
+                        </td>
+                        <td class="py-3.5 px-3 align-top text-center whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1.5">
+                                <button type="button" onclick="openApplicantInfoModal('${safeCode}')" class="px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs font-extrabold inline-flex items-center gap-1 transition-colors" title="Xem đầy đủ & Xếp lịch chăm sóc">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                    <span>Chăm sóc</span>
+                                </button>
+                                <button type="button" onclick="promptDeleteApplicant('${safeId}', '${safeCode}', '${safeLabel}')" class="w-8 h-8 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 inline-flex items-center justify-center transition-colors" title="Xóa hồ sơ">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Workspace 2: Schedule & Dorm/Shuttle Dispatch Renderer
+        function renderScheduleWorkspace() {
+            const grid = document.getElementById('schedule-cards-grid');
+            const empty = document.getElementById('schedule-empty-state');
+            if (!grid) return;
+
+            const mode = document.getElementById('schedule-filter-mode')?.value || 'all';
+            const all = getMergedApplicantsList();
+
+            const list = all.filter(a => {
+                const st = a.status || 'Mới đăng ký';
+                const hasDate = Boolean(a.interviewDate && a.interviewDate.trim() !== '');
+                const txt = `${a.starttime || ''} ${a.note || ''} ${a.hrNote || ''}`.toLowerCase();
+                const needDorm = txt.includes('trọ') || txt.includes('ký túc');
+                const needShuttle = txt.includes('đưa đón') || txt.includes('xe') || txt.includes('cùng');
+
+                if (mode === 'has_date') return hasDate || st === 'Hẹn phỏng vấn';
+                if (mode === 'need_dorm') return needDorm;
+                if (mode === 'need_shuttle') return needShuttle;
+                return hasDate || st === 'Hẹn phỏng vấn' || st === 'Đã gọi điện' || needDorm || needShuttle;
+            });
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                if (empty) empty.classList.remove('hidden');
+                return;
+            }
+            if (empty) empty.classList.add('hidden');
+
+            grid.innerHTML = list.map(a => {
+                const safeCode = (a.code || '').replace(/'/g, "\\'");
+                const txt = `${a.starttime || ''} ${a.note || ''} ${a.hrNote || ''}`.toLowerCase();
+                const needDorm = txt.includes('trọ') || txt.includes('ký túc');
+                return `
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between space-y-3">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-lg bg-navy-900 text-amber-300 text-xs font-extrabold">${a.code}</span>
+                                <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-extrabold ${getStatusBadgeStyle(a.status || 'Mới đăng ký')}">${a.status || 'Mới đăng ký'}</span>
+                            </div>
+                            <div>
+                                <div class="text-base font-extrabold text-navy-900">${a.fullname} • <span class="text-orange-600">${a.phone}</span></div>
+                                <div class="text-xs text-slate-600 font-semibold">${a.gender}, SN ${a.birthyear} • Quê: ${a.hometown}</div>
+                            </div>
+                            <div class="text-xs font-extrabold text-emerald-800 bg-white border border-emerald-200 rounded-xl px-3 py-2">
+                                🏭 ${a.company}
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 text-xs font-extrabold">
+                                    📅 Lịch PV: ${a.interviewDate && a.interviewDate.trim() ? a.interviewDate : 'Chưa chốt giờ hẹn'}
+                                </span>
+                                ${needDorm ? `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🏠 Cần tìm trọ</span>` : ''}
+                            </div>
+                            ${a.hrNote ? `<div class="text-xs text-slate-700 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-2"><strong>Ghi chú HR:</strong> ${a.hrNote}</div>` : ''}
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-200 flex items-center gap-2">
+                            <button type="button" onclick="openApplicantInfoModal('${safeCode}')" class="flex-1 py-2 px-3 rounded-xl bg-navy-900 hover:bg-navy-850 text-amber-300 font-extrabold text-xs">
+                                Sửa lịch / Ghi chú
+                            </button>
+                            <button type="button" onclick="sendZaloTemplateForCode('${safeCode}', 'tpl-invite-pv')" class="flex-1 py-2 px-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs">
+                                Gửi Zalo mời PV
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Workspace 3: Zalo Templates Hub Renderer
+        function renderZaloTemplatesWorkspace() {
+            const picker = document.getElementById('template-applicant-picker');
+            const grid = document.getElementById('zalo-templates-grid');
+            if (!grid) return;
+
+            const all = getMergedApplicantsList();
+            const currentSelectedCode = picker ? picker.value : '';
+
+            if (picker) {
+                picker.innerHTML = `<option value="">-- Dùng tên mẫu mặc định (Anh/Chị) --</option>` +
+                    all.map(a => `<option value="${a.code}" ${a.code === currentSelectedCode ? 'selected' : ''}>${a.code} — ${a.fullname} (${a.phone})</option>`).join('');
+            }
+
+            const chosenApplicant = all.find(a => a.code === (picker ? picker.value : '')) || null;
+
+            grid.innerHTML = ZALO_TEMPLATES.map(tpl => {
+                const renderedMsg = tpl.buildText(chosenApplicant);
+                const safePhone = chosenApplicant ? chosenApplicant.phone : '0983269060';
+                return `
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between space-y-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${tpl.tagColor}">${tpl.tag}</span>
+                                <span class="text-[11px] text-slate-400 font-bold">Zalo / SMS</span>
+                            </div>
+                            <h4 class="text-sm font-extrabold text-navy-900 mb-2">${tpl.title}</h4>
+                            <pre class="whitespace-pre-wrap font-sans text-xs text-slate-700 bg-white border border-slate-200 rounded-xl p-3 leading-relaxed">${renderedMsg}</pre>
+                        </div>
+                        <div class="flex items-center gap-2 pt-1">
+                            <button type="button" onclick="copyTemplateById('${tpl.id}', this)" class="flex-1 py-2.5 px-3 rounded-xl bg-navy-900 hover:bg-navy-850 text-amber-300 font-extrabold text-xs flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-copy"></i> <span>Sao chép tin nhắn</span>
+                            </button>
+                            <button type="button" onclick="copyAndOpenZaloTemplate('${tpl.id}', '${safePhone}')" class="flex-1 py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs flex items-center justify-center gap-1.5">
+                                <span>Copy & Mở Zalo</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.copyTemplateById = function(tplId, btnEl) {
+            const tpl = ZALO_TEMPLATES.find(t => t.id === tplId);
+            if (!tpl) return;
+            const picker = document.getElementById('template-applicant-picker');
+            const chosenApplicant = getMergedApplicantsList().find(a => a.code === (picker ? picker.value : '')) || null;
+            const text = tpl.buildText(chosenApplicant);
+            const spanEl = btnEl ? btnEl.querySelector('span') : null;
+            copyTextSafe(text, spanEl, 'Sao chép tin nhắn');
+        };
+
+        window.copyAndOpenZaloTemplate = function(tplId, phone) {
+            const tpl = ZALO_TEMPLATES.find(t => t.id === tplId);
+            if (!tpl) return;
+            const picker = document.getElementById('template-applicant-picker');
+            const chosenApplicant = getMergedApplicantsList().find(a => a.code === (picker ? picker.value : '')) || null;
+            const text = tpl.buildText(chosenApplicant);
+            copyTextSafe(text, null, '');
+            window.open(`https://zalo.me/${phone || '0983269060'}`, '_blank', 'noopener,noreferrer');
+        };
+
+        window.sendZaloTemplateForCode = function(code, tplId) {
+            const appItem = getMergedApplicantsList().find(a => a.code === code);
+            const tpl = ZALO_TEMPLATES.find(t => t.id === tplId) || ZALO_TEMPLATES[0];
+            if (!appItem || !tpl) return;
+            const text = tpl.buildText(appItem);
+            copyTextSafe(text, null, '');
+            window.open(`https://zalo.me/${appItem.phone || '0983269060'}`, '_blank', 'noopener,noreferrer');
+        };
+
+        // Workspace 4: Analytics & Factory Targets Renderer
+        function renderAnalyticsWorkspace() {
+            const barsContainer = document.getElementById('analytics-company-bars');
+            const funnelBox = document.getElementById('analytics-funnel-box');
+            const hometownBox = document.getElementById('analytics-hometown-box');
+            if (!barsContainer || !funnelBox || !hometownBox) return;
+
+            const all = getMergedApplicantsList();
+            const total = all.length;
+
+            // Company breakdown across 12 companies
+            const companyCounts = JOBS_DATA.map(j => {
+                const count = all.filter(a => (a.company || '').includes(j.company)).length;
+                return { name: j.company.replace(/^Công ty TNHH\s+/i, ''), count };
+            });
+            const consultCount = all.filter(a => (a.company || '').includes('Tư vấn vị trí phù hợp')).length;
+            companyCounts.unshift({ name: 'Tư vấn vị trí phù hợp nhất KCN', count: consultCount });
+
+            const maxCount = Math.max(1, ...companyCounts.map(c => c.count));
+            barsContainer.innerHTML = companyCounts.map(item => {
+                const pct = Math.round((item.count / maxCount) * 100);
+                return `
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-bold mb-1">
+                            <span class="text-navy-900 truncate pr-2">${item.name}</span>
+                            <span class="text-emerald-700 font-extrabold shrink-0">${item.count} hồ sơ</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Funnel breakdown
+            const statuses = [
+                { label: '🟡 Mới đăng ký (Chờ gọi)', count: all.filter(a => !a.status || a.status === 'Mới đăng ký').length, color: 'bg-amber-500' },
+                { label: '🔵 Đã gọi điện tư vấn', count: all.filter(a => a.status === 'Đã gọi điện').length, color: 'bg-sky-500' },
+                { label: '🟣 Đã hẹn lịch phỏng vấn', count: all.filter(a => a.status === 'Hẹn phỏng vấn').length, color: 'bg-purple-500' },
+                { label: '🟢 Đã nhận việc đi làm', count: all.filter(a => a.status === 'Đã nhận việc').length, color: 'bg-emerald-600' },
+                { label: '🔴 Không liên lạc được', count: all.filter(a => a.status === 'Không liên lạc được').length, color: 'bg-red-500' }
+            ];
+            funnelBox.innerHTML = statuses.map(st => {
+                const pct = total > 0 ? Math.round((st.count / total) * 100) : 0;
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs font-extrabold mb-1">
+                            <span>${st.label}</span>
+                            <span>${st.count} (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full ${st.color} rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Top hometowns
+            const homeMap = new Map();
+            all.forEach(a => {
+                const h = (a.hometown || 'Chưa rõ').trim();
+                homeMap.set(h, (homeMap.get(h) || 0) + 1);
+            });
+            const topHomes = Array.from(homeMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 6);
+            if (topHomes.length === 0) {
+                hometownBox.innerHTML = `<p class="text-xs text-slate-400">Chưa có dữ liệu quê quán ứng viên.</p>`;
+            } else {
+                hometownBox.innerHTML = topHomes.map(([home, cnt]) => `
+                    <div class="flex items-center justify-between text-xs bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">
+                        <span class="font-bold text-navy-900"><i class="fa-solid fa-location-dot text-orange-500 mr-1.5"></i>${home}</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold">${cnt} bạn</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Applicant Detail & HR Care Modal
         window.openApplicantInfoModal = function(code) {
             const all = getMergedApplicantsList();
             const appItem = all.find(a => a.code === code || a.id === code);
@@ -2708,6 +3481,14 @@
 
             const statusSel = document.getElementById('app-modal-status-select');
             if (statusSel) statusSel.value = appItem.status || 'Mới đăng ký';
+
+            const dateInp = document.getElementById('app-modal-interview-date');
+            if (dateInp) dateInp.value = appItem.interviewDate || '';
+
+            const hrNoteInp = document.getElementById('app-modal-hr-note');
+            if (hrNoteInp) hrNoteInp.value = appItem.hrNote || '';
+
+            document.getElementById('app-modal-saved-badge').classList.add('hidden');
 
             const callBtn = document.getElementById('app-modal-call-btn');
             const zaloBtn = document.getElementById('app-modal-zalo-btn');
@@ -2729,148 +3510,47 @@
             activeDetailApplicant = null;
         }
 
+        async function saveApplicantCareDetails() {
+            if (!activeDetailApplicant) return;
+            const newStatus = document.getElementById('app-modal-status-select').value;
+            const interviewDate = document.getElementById('app-modal-interview-date').value.trim();
+            const hrNote = document.getElementById('app-modal-hr-note').value.trim();
+
+            const updatedObj = {
+                ...activeDetailApplicant,
+                status: newStatus,
+                interviewDate,
+                hrNote
+            };
+            activeDetailApplicant = updatedObj;
+
+            upsertBackupApplicant(updatedObj);
+            upsertRemoteRelayApplicant(updatedObj);
+            const cloudTarget = cloudApplicantsList.find(a => a.code === updatedObj.code || a.id === updatedObj.id);
+            if (cloudTarget) Object.assign(cloudTarget, { status: newStatus, interviewDate, hrNote });
+
+            refreshAllServerViews();
+            document.getElementById('app-modal-saved-badge').classList.remove('hidden');
+
+            publishRecordToInternetRelay('UPDATE_APPLICANT', updatedObj);
+
+            try {
+                const docId = updatedObj.id;
+                if (db && currentUser && docId && !docId.startsWith('local-') && !docId.startsWith('mem-')) {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'applicants', docId);
+                    await updateDoc(docRef, { status: newStatus, interviewDate, hrNote });
+                }
+            } catch (err) {
+                console.error('Failed to update HR care details:', err);
+            }
+        }
+
         function setActiveAdminTab(tabKey) {
             activeAdminTab = tabKey;
             document.querySelectorAll('.admin-tab-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.tab === tabKey);
             });
             renderAdminDashboard();
-        }
-
-        function renderAdminDashboard() {
-            const tbody = document.getElementById('admin-applicants-tbody');
-            const emptyState = document.getElementById('admin-empty-state');
-            if (!tbody) return;
-
-            const allApplicants = getMergedApplicantsList();
-            const total = allApplicants.length;
-            const pending = allApplicants.filter(a => !a.status || a.status === 'Mới đăng ký').length;
-            const followup = allApplicants.filter(a => a.status === 'Đã gọi điện' || a.status === 'Hẹn phỏng vấn').length;
-            const hired = allApplicants.filter(a => a.status === 'Đã nhận việc').length;
-            const unreachable = allApplicants.filter(a => a.status === 'Không liên lạc được').length;
-
-            const setText = (id, val) => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = val;
-            };
-            setText('stat-total', total);
-            setText('stat-pending', pending);
-            setText('stat-contacted', followup);
-            setText('stat-hired', hired);
-
-            setText('tab-count-all', total);
-            setText('tab-count-new', pending);
-            setText('tab-count-followup', followup);
-            setText('tab-count-hired', hired);
-            setText('tab-count-unreachable', unreachable);
-
-            const searchVal = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
-            const companyFilter = document.getElementById('admin-filter-company')?.value || 'all';
-            const urgencyFilter = document.getElementById('admin-filter-urgency')?.value || 'all';
-
-            const filtered = allApplicants.filter(a => {
-                const currentStatus = a.status || 'Mới đăng ký';
-                let matchTab = true;
-                if (activeAdminTab === 'followup') {
-                    matchTab = currentStatus === 'Đã gọi điện' || currentStatus === 'Hẹn phỏng vấn';
-                } else if (activeAdminTab !== 'all') {
-                    matchTab = currentStatus === activeAdminTab;
-                }
-
-                const matchSearch = !searchVal ||
-                    (a.fullname || '').toLowerCase().includes(searchVal) ||
-                    (a.phone || '').toLowerCase().includes(searchVal) ||
-                    (a.code || '').toLowerCase().includes(searchVal) ||
-                    (a.hometown || '').toLowerCase().includes(searchVal) ||
-                    (a.note || '').toLowerCase().includes(searchVal);
-
-                const matchCompany = companyFilter === 'all' || (a.company || '').includes(companyFilter);
-
-                const startLower = `${a.starttime || ''} ${a.note || ''}`.toLowerCase();
-                let matchUrgency = true;
-                if (urgencyFilter === 'ngay') {
-                    matchUrgency = startLower.includes('ngay');
-                } else if (urgencyFilter === 'tro') {
-                    matchUrgency = startLower.includes('trọ');
-                }
-
-                return matchTab && matchSearch && matchCompany && matchUrgency;
-            });
-
-            setText('admin-filtered-count', filtered.length);
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = '';
-                if (emptyState) emptyState.classList.remove('hidden');
-                return;
-            }
-            if (emptyState) emptyState.classList.add('hidden');
-
-            const statusOptions = ['Mới đăng ký', 'Đã gọi điện', 'Hẹn phỏng vấn', 'Đã nhận việc', 'Không liên lạc được'];
-
-            tbody.innerHTML = filtered.map(a => {
-                const currentStatus = a.status || 'Mới đăng ký';
-                const badgeStyle = getStatusBadgeStyle(currentStatus);
-                const ageText = computeAgeFromYear(a.birthyear);
-                const safeId = (a.id || '').replace(/'/g, "\\'");
-                const safeCode = (a.code || '').replace(/'/g, "\\'");
-                const safeLabel = `${a.code || ''} - ${a.fullname || ''}`.replace(/'/g, "\\'");
-                const hasNote = a.note && a.note.trim() !== '' && a.note !== 'Không có';
-
-                return `
-                    <tr class="hover:bg-slate-50/90 transition-colors">
-                        <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-navy-900 text-amber-300 text-xs font-extrabold">${a.code || 'CS-MỚI'}</span>
-                            <div class="text-[11px] text-slate-400 mt-1">${a.submittedAt || ''}</div>
-                        </td>
-                        <td class="py-3.5 px-4 align-top">
-                            <div class="font-extrabold text-navy-900">${a.fullname || ''}</div>
-                            <div class="text-xs text-slate-500 mt-0.5">
-                                SN ${a.birthyear || ''}${ageText ? ` • <strong class="text-slate-700">${ageText}</strong>` : ''} • ${a.gender || ''}
-                            </div>
-                        </td>
-                        <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                            <div class="font-extrabold text-orange-600 text-sm">${a.phone || ''}</div>
-                            <div class="flex items-center gap-1.5 mt-1.5">
-                                <a href="tel:${a.phone || ''}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold inline-flex items-center gap-1">
-                                    <i class="fa-solid fa-phone"></i> Gọi
-                                </a>
-                                <a href="https://zalo.me/${a.phone || ''}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-[11px] font-extrabold inline-flex items-center gap-1">
-                                    Zalo
-                                </a>
-                            </div>
-                        </td>
-                        <td class="py-3.5 px-4 align-top text-xs font-semibold text-slate-700">
-                            <div class="font-bold text-navy-900">${a.hometown || ''}</div>
-                            <div class="inline-block mt-1 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
-                                ${a.starttime || 'Đi làm ngay'}
-                            </div>
-                        </td>
-                        <td class="py-3.5 px-4 align-top max-w-xs">
-                            <div class="text-xs font-extrabold text-navy-900">${a.company || ''}</div>
-                            <div class="text-[11px] mt-1 ${hasNote ? 'text-amber-900 bg-amber-50 border border-amber-200/80 rounded-lg px-2 py-1 font-semibold' : 'text-slate-400'}">
-                                ${hasNote ? `<i class="fa-regular fa-comment-dots mr-1 text-amber-600"></i>${a.note}` : 'Không có ghi chú'}
-                            </div>
-                        </td>
-                        <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                            <select onchange="updateApplicantStatus('${safeId}', '${safeCode}', this.value)" class="px-3 py-1.5 rounded-xl border text-xs font-extrabold outline-none cursor-pointer ${badgeStyle}">
-                                ${statusOptions.map(opt => `<option value="${opt}" ${opt === currentStatus ? 'selected' : ''}>${opt}</option>`).join('')}
-                            </select>
-                        </td>
-                        <td class="py-3.5 px-4 align-top text-center whitespace-nowrap">
-                            <div class="inline-flex items-center gap-1.5">
-                                <button type="button" onclick="openApplicantInfoModal('${safeCode}')" class="px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs font-extrabold inline-flex items-center gap-1 transition-colors" title="Xem đầy đủ thông tin hồ sơ">
-                                    <i class="fa-solid fa-eye"></i>
-                                    <span>Xem thông tin</span>
-                                </button>
-                                <button type="button" onclick="promptDeleteApplicant('${safeId}', '${safeCode}', '${safeLabel}')" class="w-8 h-8 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 inline-flex items-center justify-center transition-colors" title="Xóa hồ sơ">
-                                    <i class="fa-solid fa-trash-can text-xs"></i>
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
         }
 
         window.updateApplicantStatus = async function(docId, code, newStatus) {
@@ -2884,7 +3564,7 @@
                 if (relayTarget) relayTarget.status = newStatus;
                 const cloudTarget = cloudApplicantsList.find(a => a.code === code || a.id === docId);
                 if (cloudTarget) cloudTarget.status = newStatus;
-                renderAdminDashboard();
+                refreshAllServerViews();
 
                 publishRecordToInternetRelay('UPDATE_STATUS', { id: docId, code, status: newStatus });
 
@@ -2912,11 +3592,12 @@
             pendingDeleteCode = null;
             document.getElementById('admin-delete-confirm-bar').classList.add('hidden');
 
+            selectedApplicantCodes.delete(targetCode);
             backupApplicantsList = backupApplicantsList.filter(a => a.code !== targetCode && a.id !== targetId);
             saveBackupApplicants(backupApplicantsList);
             remoteRelayApplicantsList = remoteRelayApplicantsList.filter(a => a.code !== targetCode && a.id !== targetId);
             cloudApplicantsList = cloudApplicantsList.filter(a => a.code !== targetCode && a.id !== targetId);
-            renderAdminDashboard();
+            refreshAllServerViews();
 
             publishRecordToInternetRelay('DELETE_APPLICANT', { id: targetId, code: targetCode });
 
@@ -2930,10 +3611,37 @@
             }
         }
 
-        function exportApplicantsToCSV() {
-            const allApplicants = getMergedApplicantsList();
-            const headers = ['Mã Hồ Sơ', 'Thời Gian Nộp', 'Họ Và Tên', 'Số Điện Thoại', 'Năm Sinh', 'Tuổi', 'Giới Tính', 'Quê Quán', 'Công Ty Đăng Ký', 'Thời Gian / Ca Làm', 'Ghi Chú', 'Trạng Thái'];
-            const rows = allApplicants.map(a => [
+        async function executeBulkDeleteApplicants() {
+            const codesToDelete = Array.from(selectedApplicantCodes);
+            document.getElementById('admin-bulk-delete-confirm-bar').classList.add('hidden');
+            if (codesToDelete.length === 0) return;
+
+            const all = getMergedApplicantsList();
+            for (const code of codesToDelete) {
+                const target = all.find(a => a.code === code);
+                const targetId = target ? target.id : '';
+                selectedApplicantCodes.delete(code);
+                backupApplicantsList = backupApplicantsList.filter(a => a.code !== code);
+                remoteRelayApplicantsList = remoteRelayApplicantsList.filter(a => a.code !== code);
+                cloudApplicantsList = cloudApplicantsList.filter(a => a.code !== code);
+                publishRecordToInternetRelay('DELETE_APPLICANT', { id: targetId, code });
+                try {
+                    if (db && currentUser && targetId && !targetId.startsWith('local-') && !targetId.startsWith('mem-')) {
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'applicants', targetId));
+                    }
+                } catch (_) {}
+            }
+            saveBackupApplicants(backupApplicantsList);
+            refreshAllServerViews();
+        }
+
+        function exportApplicantsToCSV(onlySelected = false) {
+            let listToExport = getMergedApplicantsList();
+            if (onlySelected && selectedApplicantCodes.size > 0) {
+                listToExport = listToExport.filter(a => selectedApplicantCodes.has(a.code));
+            }
+            const headers = ['Mã Hồ Sơ', 'Thời Gian Nộp', 'Họ Và Tên', 'Số Điện Thoại', 'Năm Sinh', 'Tuổi', 'Giới Tính', 'Quê Quán', 'Công Ty Đăng Ký', 'Thời Gian / Ca Làm', 'Lịch Hẹn PV', 'Ghi Chú Ứng Viên', 'Ghi Chú Nội Bộ HR', 'Trạng Thái'];
+            const rows = listToExport.map(a => [
                 a.code || '',
                 a.submittedAt || '',
                 a.fullname || '',
@@ -2944,7 +3652,9 @@
                 a.hometown || '',
                 a.company || '',
                 a.starttime || '',
+                a.interviewDate || '',
                 a.note || '',
+                a.hrNote || '',
                 a.status || 'Mới đăng ký'
             ]);
 
@@ -3066,6 +3776,7 @@
                 }
             });
 
+            // Server Station Login & Controls
             bindEvent('footer-server-link', 'click', (e) => {
                 e.preventDefault();
                 openAdminLoginModal();
@@ -3090,11 +3801,127 @@
 
             bindEvent('btn-close-admin-dashboard', 'click', closeAdminDashboard);
 
+            // Workspace Switcher Navigation
+            document.querySelectorAll('.workspace-nav-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    switchServerWorkspace(btn.dataset.workspace || 'applicants');
+                });
+            });
+
+            bindEvent('schedule-filter-mode', 'change', renderScheduleWorkspace);
+            bindEvent('template-applicant-picker', 'change', renderZaloTemplatesWorkspace);
+
+            // Manual Entry Modal inside Server Station
+            bindEvent('btn-open-manual-entry', 'click', () => {
+                const m = document.getElementById('manual-entry-modal');
+                if (m) {
+                    m.classList.remove('hidden');
+                    m.classList.add('flex');
+                }
+            });
+            const closeManualModal = () => {
+                const m = document.getElementById('manual-entry-modal');
+                if (m) {
+                    m.classList.add('hidden');
+                    m.classList.remove('flex');
+                }
+            };
+            bindEvent('close-manual-entry-modal', 'click', closeManualModal);
+            bindEvent('btn-cancel-manual-entry', 'click', closeManualModal);
+            bindEvent('manual-entry-modal', 'click', (e) => {
+                if (e.target && e.target.id === 'manual-entry-modal') closeManualModal();
+            });
+
+            bindEvent('manual-entry-form', 'submit', async (e) => {
+                e.preventDefault();
+                const fullname = document.getElementById('man-fullname').value.trim();
+                const phone = document.getElementById('man-phone').value.replace(/\s+/g, '').trim();
+                const birthyear = parseInt(document.getElementById('man-birthyear').value, 10) || 1995;
+                const gender = document.getElementById('man-gender').value;
+                const hometown = document.getElementById('man-hometown').value.trim();
+                const company = document.getElementById('man-company').value;
+                const status = document.getElementById('man-status').value;
+                const interviewDate = document.getElementById('man-interview-date').value.trim();
+                const hrNote = document.getElementById('man-hr-note').value.trim();
+
+                if (!fullname || !phone || !hometown) return;
+
+                const code = 'CS-' + Math.floor(1000 + Math.random() * 9000);
+                const nowStr = new Date().toLocaleTimeString('vi-VN') + ' ' + new Date().toLocaleDateString('vi-VN');
+                const record = {
+                    code,
+                    fullname,
+                    phone,
+                    birthyear,
+                    gender,
+                    hometown,
+                    starttime: 'Nhập trực tiếp tại Trạm Máy Chủ',
+                    company,
+                    note: 'Chị Dung nhập hộ qua ĐT/Zalo',
+                    hrNote,
+                    interviewDate,
+                    status,
+                    submittedAt: nowStr,
+                    createdAtMs: Date.now()
+                };
+
+                document.getElementById('manual-entry-form').reset();
+                closeManualModal();
+                await persistApplicantRecord(record);
+            });
+
+            // Bulk Selection Controls
+            bindEvent('admin-select-all-checkbox', 'change', (e) => {
+                const filtered = getFilteredAdminApplicants();
+                if (e.target.checked) {
+                    filtered.forEach(a => selectedApplicantCodes.add(a.code));
+                } else {
+                    filtered.forEach(a => selectedApplicantCodes.delete(a.code));
+                }
+                renderAdminDashboard();
+            });
+
+            bindEvent('btn-bulk-clear-selection', 'click', () => {
+                selectedApplicantCodes.clear();
+                renderAdminDashboard();
+            });
+
+            bindEvent('btn-bulk-apply-status', 'click', async () => {
+                const newSt = document.getElementById('bulk-status-select')?.value;
+                if (!newSt || selectedApplicantCodes.size === 0) return;
+                const all = getMergedApplicantsList();
+                const codes = Array.from(selectedApplicantCodes);
+                for (const code of codes) {
+                    const item = all.find(a => a.code === code);
+                    if (item) {
+                        await window.updateApplicantStatus(item.id || '', code, newSt);
+                    }
+                }
+                selectedApplicantCodes.clear();
+                refreshAllServerViews();
+            });
+
+            bindEvent('btn-bulk-export-csv', 'click', () => {
+                exportApplicantsToCSV(true);
+            });
+
+            bindEvent('btn-bulk-delete-prompt', 'click', () => {
+                if (selectedApplicantCodes.size === 0) return;
+                document.getElementById('bulk-delete-count-label').textContent = selectedApplicantCodes.size;
+                document.getElementById('admin-bulk-delete-confirm-bar').classList.remove('hidden');
+            });
+
+            bindEvent('btn-cancel-bulk-delete', 'click', () => {
+                document.getElementById('admin-bulk-delete-confirm-bar').classList.add('hidden');
+            });
+
+            bindEvent('btn-confirm-bulk-delete', executeBulkDeleteApplicants);
+
             bindEvent('btn-sync-now', 'click', async () => {
                 const icon = document.getElementById('sync-now-icon');
                 if (icon) icon.classList.add('fa-spin');
                 await pollRelayOnce();
-                renderAdminDashboard();
+                refreshAllServerViews();
                 setTimeout(() => {
                     if (icon) icon.classList.remove('fa-spin');
                 }, 600);
@@ -3119,27 +3946,30 @@
             bindEvent('admin-search-input', 'input', renderAdminDashboard);
             bindEvent('admin-filter-company', 'change', renderAdminDashboard);
             bindEvent('admin-filter-urgency', 'change', renderAdminDashboard);
-            bindEvent('btn-export-csv', 'click', exportApplicantsToCSV);
+            bindEvent('btn-export-csv', 'click', () => exportApplicantsToCSV(false));
 
+            // Applicant Detail & HR Care Modal Controls
             bindEvent('close-applicant-detail-modal', 'click', closeApplicantInfoModal);
             bindEvent('applicant-detail-modal', 'click', (e) => {
                 if (e.target && e.target.id === 'applicant-detail-modal') closeApplicantInfoModal();
             });
-            bindEvent('app-modal-status-select', 'change', (e) => {
-                if (!activeDetailApplicant) return;
-                activeDetailApplicant.status = e.target.value;
-                window.updateApplicantStatus(activeDetailApplicant.id || '', activeDetailApplicant.code || '', e.target.value);
+            bindEvent('btn-save-hr-care', saveApplicantCareDetails);
+            bindEvent('btn-send-zalo-invite-direct', async () => {
+                await saveApplicantCareDetails();
+                if (activeDetailApplicant) {
+                    window.sendZaloTemplateForCode(activeDetailApplicant.code, 'tpl-invite-pv');
+                }
             });
-            bindEvent('app-modal-copy-btn', 'click', () => {
+            bindEvent('app-modal-copy-btn', () => {
                 if (!activeDetailApplicant) return;
                 const r = activeDetailApplicant;
-                const summary = `Hồ sơ ${r.code || ''}: ${r.fullname || ''} (${r.gender || ''}, SN ${r.birthyear || ''}) | SĐT: ${r.phone || ''} | Quê: ${r.hometown || ''} | Công ty: ${r.company || ''} | Thời gian: ${r.starttime || ''} | Ghi chú: ${r.note || 'Không có'}`;
+                const summary = `Hồ sơ ${r.code || ''}: ${r.fullname || ''} (${r.gender || ''}, SN ${r.birthyear || ''}) | SĐT: ${r.phone || ''} | Quê: ${r.hometown || ''} | Công ty: ${r.company || ''} | Lịch PV: ${r.interviewDate || 'Chưa đặt'} | Ghi chú HR: ${r.hrNote || r.note || 'Không có'}`;
                 copyTextSafe(summary, null, '');
                 const msgEl = document.getElementById('app-modal-copied-msg');
                 if (msgEl) msgEl.classList.remove('hidden');
             });
 
-            bindEvent('btn-toggle-wakelock', 'click', () => {
+            bindEvent('btn-toggle-wakelock', () => {
                 wakeLockDesired = !wakeLockDesired;
                 if (wakeLockDesired) {
                     requestScreenWakeLock();
@@ -3147,18 +3977,18 @@
                     releaseScreenWakeLock();
                 }
             });
-            bindEvent('btn-copy-worker-link', 'click', () => {
-                copyTextSafe(getCleanWorkerURL(), document.getElementById('copy-worker-link-label'), 'Sao chép Link Trang Công Nhân');
+            bindEvent('btn-copy-worker-link', () => {
+                copyTextSafe(getCleanWorkerURL(), document.getElementById('copy-worker-link-label'), 'Link Công Nhân');
             });
-            bindEvent('btn-copy-server-link', 'click', () => {
-                copyTextSafe(getDedicatedServerURL(), document.getElementById('copy-server-link-label'), 'Sao chép Link Trang Máy Chủ');
+            bindEvent('btn-copy-server-link', () => {
+                copyTextSafe(getDedicatedServerURL(), document.getElementById('copy-server-link-label'), 'Link Máy Chủ');
             });
 
             if (isServerModeURL()) {
                 openAdminLoginModal();
             }
 
-            bindEvent('btn-toggle-sound', 'click', () => {
+            bindEvent('btn-toggle-sound', () => {
                 soundAlertEnabled = !soundAlertEnabled;
                 updateSoundToggleUI();
                 if (soundAlertEnabled) {
@@ -3167,21 +3997,21 @@
                     stopRingingSound();
                 }
             });
-            bindEvent('btn-test-sound', 'click', () => {
+            bindEvent('btn-test-sound', () => {
                 playTingSound(true);
             });
-            bindEvent('toast-stop-ring-btn', 'click', () => {
+            bindEvent('toast-stop-ring-btn', () => {
                 stopRingingSound();
             });
-            bindEvent('toast-call-link', 'click', () => {
+            bindEvent('toast-call-link', () => {
                 stopRingingSound();
             });
-            bindEvent('btn-close-toast', 'click', () => {
+            bindEvent('btn-close-toast', () => {
                 stopRingingSound();
                 const toast = document.getElementById('new-applicant-toast');
                 if (toast) toast.classList.add('hidden');
             });
-            bindEvent('toast-view-admin-btn', 'click', () => {
+            bindEvent('toast-view-admin-btn', () => {
                 stopRingingSound();
                 const toast = document.getElementById('new-applicant-toast');
                 if (toast) toast.classList.add('hidden');
@@ -3191,11 +4021,11 @@
                 }
             });
 
-            bindEvent('btn-toggle-change-pass', 'click', () => {
+            bindEvent('btn-toggle-change-pass', () => {
                 const bar = document.getElementById('admin-change-pass-bar');
                 if (bar) bar.classList.toggle('hidden');
             });
-            bindEvent('btn-cancel-change-pass', 'click', () => {
+            bindEvent('btn-cancel-change-pass', () => {
                 const bar = document.getElementById('admin-change-pass-bar');
                 if (bar) bar.classList.add('hidden');
             });
@@ -3219,8 +4049,8 @@
                 if (bar) bar.classList.add('hidden');
             });
 
-            bindEvent('btn-confirm-delete-doc', 'click', executeDeleteApplicant);
-            bindEvent('btn-cancel-delete-doc', 'click', () => {
+            bindEvent('btn-confirm-delete-doc', executeDeleteApplicant);
+            bindEvent('btn-cancel-delete-doc', () => {
                 pendingDeleteDocId = null;
                 pendingDeleteCode = null;
                 const bar = document.getElementById('admin-delete-confirm-bar');
